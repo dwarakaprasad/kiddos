@@ -94,7 +94,11 @@ _Avoid_: Goal summary
 
 **Individual Report**:
 An on-demand overall account of one **Member**'s progress across their **Goals** over a chosen period.
-_Avoid_: Family report, dashboard
+_Avoid_: Family report
+
+**Dashboard**:
+The screen where a **Member** views **Goal Reports** and **Individual Reports**.
+_Avoid_: Home screen, analytics
 
 **Remove**:
 What a **Parent** does to hide something from the **Family** without destroying it.

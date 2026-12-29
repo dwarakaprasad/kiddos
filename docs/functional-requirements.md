@@ -8,7 +8,7 @@ Help Family Members stay consistent with things they do, or find difficult, by s
 
 ## 2. Installation and Families
 
-- 2.1 The app runs on a computer in the home (laptop, old desktop or Raspberry Pi) and is used over the home network. There is no public sign-up and no billing.
+- 2.1 The app runs on a laptop or desktop PC in the home (Raspberry Pi may follow later) and is used over the home network. There is no public sign-up and no billing.
 - 2.2 One installation can hold any number of Families. Families cannot see each other.
 - 2.3 The Admin creates Families, invites each Family's first Parent, and handles backups and Purges.
 - 2.4 The Admin sees Family names and Parents' emails, but no Goals. The same person may also be a Parent.
@@ -75,7 +75,7 @@ Help Family Members stay consistent with things they do, or find difficult, by s
 - 9.2 **Goal Report**: progress for the period, change since the previous period, weeks met, missed and Excused Days, and Bounty status.
 - 9.3 **Individual Report**: one Member's overall progress across all their Goals. Habit and Target Goals are summarised side by side (such as "4 of 6 Goals on track, 1 improving, 1 slipping"), then listed one by one. There is no single combined score.
 - 9.4 A Child can run both reports on their own Goals only, presented in simple, encouraging wording.
-- 9.5 Reports appear on screen and can be downloaded as PDF.
+- 9.5 Reports are shown on an interactive Dashboard, where the Member picks the date range and Goal. There is no PDF download.
 - 9.6 Reports follow the visibility rules in section 8.
 
 ## 10. Reminders
@@ -92,4 +92,4 @@ Help Family Members stay consistent with things they do, or find difficult, by s
 
 ## 12. Out of scope for v1
 
-Hosted service and billing; Children proposing Goals; Roles beyond Parent and Child; membership of several Families; one-off tasks and chores; video Evidence; fitness device and app connections; points and partial Bounties; scheduled or emailed reports; phone push notifications; built-in access from outside the home; age-specific Child interfaces.
+Hosted service and billing; Children proposing Goals; Roles beyond Parent and Child; membership of several Families; one-off tasks and chores; video Evidence; fitness device and app connections; points and partial Bounties; scheduled or emailed reports; PDF reports; phone push notifications; built-in access from outside the home; age-specific Child interfaces.
