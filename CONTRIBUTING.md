@@ -6,7 +6,9 @@ privately as described in [SECURITY.md](SECURITY.md).
 
 The project is currently at the requirements stage. Read the
 [glossary](GLOSSARY.md) and [requirements](docs/functional-requirements.md)
-before proposing changes.
+before proposing changes. Code must follow the
+[coding standards](docs/coding-standards.md), which include test-driven
+development, no mocks and 100% coverage.
 
 ## Submitting changes
 
