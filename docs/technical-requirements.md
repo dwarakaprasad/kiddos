@@ -65,7 +65,7 @@ Status: **Final, approved 2026-12-29**. Implements the [functional requirements]
 
 ## 9. Quality
 
-- 9.1 Automated tests cover progress calculations, permissions and visibility, and full user journeys including offline sync. They run on every push through GitHub Actions.
+- 9.1 All code follows the [coding standards](coding-standards.md), enforced by the build. The full build runs on every push through GitHub Actions.
 - 9.2 Before each release, the app is checked by hand on a real iPhone and Android phone.
 - 9.3 Windows, macOS and Linux servers are all supported, each with its own setup instructions. Ubuntu comes first, as the owner's server runs it. Installation on Windows and macOS is checked by hand before the first public release (10.2).
 
@@ -76,6 +76,7 @@ Status: **Final, approved 2026-12-29**. Implements the [functional requirements]
 
 ## 11. Build order
 
+0. **Toolchain**: an empty app that passes every check in the coding standards on Java 25, with `main` protected
 1. **Prove the risky part**: certificate, shortcut and one offline Check-in with a photo, on real devices. Also confirm that the certificate authority can be limited to the server's address.
 2. **Families, sign-in and Roles**
 3. **Goals, Check-ins, Evidence and Review**
