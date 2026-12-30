@@ -9,6 +9,7 @@ application to install yet.
 - [Glossary](GLOSSARY.md)
 - [Functional requirements](docs/functional-requirements.md)
 - [Technical requirements and build order](docs/technical-requirements.md)
+- [Coding standards](docs/coding-standards.md)
 - [Certificate decision](docs/adr/0001-self-made-certificate.md)
 
 ## Contributing
