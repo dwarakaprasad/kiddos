@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a problem without sharing private information.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report security vulnerabilities privately through the security policy.
+        Do not include real family information, photos, credentials or private logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
