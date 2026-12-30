@@ -1,8 +1,8 @@
 # Kiddos
 
 Kiddos is a planned home-hosted app to help families set goals, track progress
-and reward achievement. It is at the requirements stage; there is no
-application to install yet.
+and reward achievement. Development has just started; there is no application
+to install yet.
 
 ## Project documents
 

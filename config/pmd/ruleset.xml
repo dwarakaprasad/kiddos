@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Kiddos" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>
+    Whole categories are on, so new rules apply by default. Each exclusion has a reason.
+    The documentation category is left out: Checkstyle covers it.
+  </description>
+
+  <rule ref="category/java/bestpractices.xml"/>
+
+  <rule ref="category/java/errorprone.xml">
+    <!-- Rejects record-style accessors, such as status() returning the field status. -->
+    <exclude name="AvoidFieldNameMatchingMethodName"/>
+  </rule>
+
+  <rule ref="category/java/multithreading.xml"/>
+  <rule ref="category/java/performance.xml"/>
+  <rule ref="category/java/security.xml"/>
+
+  <rule ref="category/java/design.xml">
+    <!-- Reports ordinary fluent APIs and record accessors. -->
+    <exclude name="LawOfDemeter"/>
+    <!-- Needs a hand-kept package list. ArchUnit checks package boundaries. -->
+    <exclude name="LoosePackageCoupling"/>
+  </rule>
+
+  <rule ref="category/java/codestyle.xml">
+    <!-- Naming, layout and imports belong to Checkstyle and google-java-format. -->
+    <exclude name="LongVariable"/>
+    <exclude name="ShortVariable"/>
+    <exclude name="ShortClassName"/>
+    <exclude name="ShortMethodName"/>
+    <exclude name="TooManyStaticImports"/>
+    <!-- A constructor or modifier that only repeats the default adds noise. -->
+    <exclude name="AtLeastOneConstructor"/>
+    <exclude name="CommentDefaultAccessModifier"/>
+    <!-- Error Prone reports reassigned parameters; "final" everywhere hides the code. -->
+    <exclude name="LocalVariableCouldBeFinal"/>
+    <exclude name="MethodArgumentCouldBeFinal"/>
+    <!-- Wants C-style declarations at the top of a block, away from where they are used. -->
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+    <!-- Early returns are often clearer. -->
+    <exclude name="OnlyOneReturn"/>
+  </rule>
+</ruleset>
