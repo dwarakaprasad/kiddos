@@ -8,3 +8,9 @@ METHODS_ARE_NOT_INJECTED
 NOTHING_USES_MOCKS
 SampleTest.fails
 StatusTest.runningServerReportsItsVersion.*404
+RepositoryController.*SampleRepository
+NestedLeak.*internal.Nested
+IndirectRule.*SpringHelper
+ClockReference.reference
+ClockReference.source
+ResourceInjected.name

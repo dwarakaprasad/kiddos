@@ -5,4 +5,4 @@ package io.github.dwarakaprasad.kiddos.status;
  *
  * @param version the installed version of Kiddos
  */
-public record Status(String version) {}
+public record ServerStatus(String version) {}

@@ -10,7 +10,8 @@ import com.tngtech.archunit.lang.ArchRule;
  * Bans Spring's own mocking features, in tests as well as application code (coding standard 4.2).
  * Mocking libraries are banned by the Maven build.
  */
-// PMD does not recognise ArchUnit's @ArchTest fields as tests.
+// PMD does not recognise ArchUnit's static @ArchTest fields as tests, so it sees a class with no
+// tests and only static members.
 @SuppressWarnings({"PMD.TestClassWithoutTestCases", "PMD.InstantiableUtilityClass"})
 @AnalyzeClasses(packages = ArchitectureTest.ROOT)
 class NoMocksTest {

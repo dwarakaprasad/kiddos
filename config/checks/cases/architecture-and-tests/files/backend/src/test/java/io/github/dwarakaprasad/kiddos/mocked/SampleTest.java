@@ -8,7 +8,7 @@ import org.springframework.mock.env.MockEnvironment;
 class SampleTest {
 
   @Test
-  void usesMockRequest() {
+  void usesMockEnvironment() {
     assertThat(new MockEnvironment().containsProperty("missing")).isFalse();
   }
 }

@@ -9,8 +9,9 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noMethods;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 import com.tngtech.archunit.base.DescribedPredicate;
-import com.tngtech.archunit.core.domain.JavaCall;
+import com.tngtech.archunit.core.domain.JavaAccess;
 import com.tngtech.archunit.core.domain.JavaClass;
+import com.tngtech.archunit.core.domain.JavaCodeUnit;
 import com.tngtech.archunit.core.importer.ImportOption.DoNotIncludeTests;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
@@ -18,14 +19,21 @@ import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
+import java.time.Clock;
 import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 
-/** The architecture rules in section 3.2 of the coding standards. */
-// PMD does not recognise ArchUnit's @ArchTest fields as tests.
+/**
+ * The architecture rules in section 3.2 of the coding standards.
+ *
+ * <p>The rules on Goal Types and Role names are still to come, with the first Goal Type and Role.
+ */
+// PMD does not recognise ArchUnit's static @ArchTest fields as tests, so it sees a class with no
+// tests and only static members.
 @SuppressWarnings({"PMD.TestClassWithoutTestCases", "PMD.InstantiableUtilityClass"})
 @AnalyzeClasses(packages = ArchitectureTest.ROOT, importOptions = DoNotIncludeTests.class)
 class ArchitectureTest {
@@ -45,10 +53,13 @@ class ArchitectureTest {
     "jakarta.servlet..", "org.springframework.web..", "org.springframework.http.."
   };
 
+  private static final String RESOURCE = "jakarta.annotation.Resource";
+
   private static final Pattern SYSTEM_CLOCK =
       Pattern.compile(
           "java\\.time\\.\\w+\\.now\\((java\\.time\\.ZoneId)?\\)"
               + "|java\\.time\\.Clock\\.(system\\w*|tick(Millis|Seconds|Minutes))\\(.*\\)"
+              + "|java\\.time\\.InstantSource\\.system\\(\\)"
               + "|java\\.lang\\.System\\.currentTimeMillis\\(\\)"
               + "|java\\.util\\.Date\\.<init>\\(\\)");
 
@@ -60,7 +71,7 @@ class ArchitectureTest {
   static final ArchRule INTERNAL_PACKAGES_STAY_INSIDE_THEIR_FEATURE =
       classes()
           .that()
-          .resideInAPackage(ROOT + ".*.internal..")
+          .resideInAPackage(ROOT + "..internal..")
           .should(onlyBeUsedByTheirOwnFeature())
           .allowEmptyShould(true);
 
@@ -69,9 +80,12 @@ class ArchitectureTest {
       noClasses()
           .that()
           .areMetaAnnotatedWith(Controller.class)
+          .or()
+          .areMetaAnnotatedWith(ControllerAdvice.class)
+          .or()
+          .areAssignableTo("jakarta.servlet.Filter")
           .should()
-          .dependOnClassesThat()
-          .resideInAnyPackage(DATABASE);
+          .dependOnClassesThat(resideInAnyPackage(DATABASE).or(useTheDatabase()));
 
   @ArchTest
   static final ArchRule RULES_ARE_PURE_JAVA =
@@ -79,7 +93,7 @@ class ArchitectureTest {
           .that()
           .resideInAPackage(ROOT + "..rules..")
           .should()
-          .dependOnClassesThat(
+          .transitivelyDependOnClassesThat(
               resideInAnyPackage("org.springframework..")
                   .or(resideInAnyPackage(WEB))
                   .or(resideInAnyPackage(DATABASE)))
@@ -89,10 +103,8 @@ class ArchitectureTest {
   @ArchTest
   static final ArchRule TIME_COMES_FROM_THE_INJECTED_CLOCK =
       noClasses()
-          .that()
-          .areNotMetaAnnotatedWith(Configuration.class)
           .should()
-          .callCodeUnitWhere(readsTheSystemClock())
+          .accessTargetWhere(readsTheSystemClock())
           .because("tests control time through an injected Clock");
 
   @ArchTest
@@ -102,6 +114,8 @@ class ArchitectureTest {
           .beMetaAnnotatedWith(Autowired.class)
           .orShould()
           .beMetaAnnotatedWith(Value.class)
+          .orShould()
+          .beMetaAnnotatedWith(RESOURCE)
           .because("dependencies are injected through constructors");
 
   @ArchTest
@@ -109,6 +123,10 @@ class ArchitectureTest {
       noMethods()
           .should()
           .beMetaAnnotatedWith(Autowired.class)
+          .orShould()
+          .beMetaAnnotatedWith(Value.class)
+          .orShould()
+          .beMetaAnnotatedWith(RESOURCE)
           .because("dependencies are injected through constructors");
 
   private static ArchCondition<JavaClass> onlyBeUsedByTheirOwnFeature() {
@@ -128,9 +146,24 @@ class ArchitectureTest {
     return path.isEmpty() ? path : path.split("\\.", -1)[1];
   }
 
-  private static DescribedPredicate<JavaCall<?>> readsTheSystemClock() {
+  private static DescribedPredicate<JavaClass> useTheDatabase() {
+    return describe(
+        "use the database",
+        type ->
+            type.getDirectDependenciesFromSelf().stream()
+                .anyMatch(use -> resideInAnyPackage(DATABASE).test(use.getTargetClass())));
+  }
+
+  private static DescribedPredicate<JavaAccess<?>> readsTheSystemClock() {
     return describe(
         "the system clock is read",
-        call -> SYSTEM_CLOCK.matcher(call.getTarget().getFullName()).matches());
+        access ->
+            SYSTEM_CLOCK.matcher(access.getTarget().getFullName()).matches()
+                && !definesTheClock(access.getOrigin()));
+  }
+
+  private static boolean definesTheClock(JavaCodeUnit origin) {
+    return origin.isAnnotatedWith(Bean.class)
+        && origin.getRawReturnType().isEquivalentTo(Clock.class);
   }
 }

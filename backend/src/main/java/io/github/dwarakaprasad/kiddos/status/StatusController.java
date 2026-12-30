@@ -7,14 +7,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class StatusController {
 
-  private final Status status;
+  private final ServerStatus status;
 
   StatusController(@Value("${kiddos.version}") String version) {
-    this.status = new Status(version);
+    this.status = new ServerStatus(version);
   }
 
   @GetMapping("/api/status")
-  Status status() {
+  ServerStatus status() {
     return status;
   }
 }

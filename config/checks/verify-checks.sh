@@ -15,6 +15,10 @@ trap 'rm -rf "$work"' EXIT
 
 run_case() {
   local name=$1 from=$cases/$1 copy=$work/$1 log=$work/$1.log
+  if [[ ! -s $from/phase || ! -s $from/expect ]]; then
+    echo "INCOMPLETE    $name: needs a phase and an expect file"
+    return 1
+  fi
   mkdir -p "$copy"
   (cd "$root" && tar -cf - --exclude=target --exclude=.git --exclude=config/checks .) | tar -xf - -C "$copy"
   if [[ -d $from/files ]]; then cp -R "$from/files/." "$copy/"; fi
