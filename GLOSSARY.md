@@ -96,6 +96,10 @@ _Avoid_: Goal summary
 An on-demand overall account of one **Member**'s progress across their **Goals** over a chosen period.
 _Avoid_: Family report
 
+**Goal Status**:
+How a **Goal** is going over a chosen period: on track, improving, slipping or unchanged.
+_Avoid_: Health, rating
+
 **Dashboard**:
 The screen where a **Member** views **Goal Reports** and **Individual Reports**.
 _Avoid_: Home screen, analytics
