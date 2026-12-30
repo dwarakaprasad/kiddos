@@ -77,6 +77,10 @@ Help Family Members stay consistent with things they do, or find difficult, by s
 - 9.4 A Child can run both reports on their own Goals only, presented in simple, encouraging wording.
 - 9.5 Reports are shown on an interactive Dashboard, where the Member picks the date range and Goal. There is no PDF download.
 - 9.6 Reports follow the visibility rules in section 8.
+- 9.7 The Individual Report gives each Goal one Goal Status for the chosen period:
+  - **On track**: a Habit Goal with Consistency of 80% or more, or a Target Goal on pace for its date.
+  - **Improving** or **slipping**: not on track, but better or worse than the previous period.
+  - **Unchanged**: not on track, and the same as the previous period or with no previous period to compare.
 
 ## 10. Reminders
 
