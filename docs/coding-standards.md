@@ -88,4 +88,4 @@ A small Java tool, run by the build and held to these same standards, for what n
 - 10.1 Every change goes through a branch and a pull request. `main` is protected.
 - 10.2 Merging needs a passing full build and the owner's approval. Agents open pull requests from the bot account, since GitHub does not let authors approve their own.
 - 10.3 Commit messages follow Conventional Commits, such as `feat: add bounty review`. The build checks this.
-- 10.4 A short `CLAUDE.md` points agents to this document, the glossary and the build commands.
+- 10.4 A short `AGENTS.md` points agents to this document, the glossary and the build commands.
