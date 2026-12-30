@@ -72,7 +72,7 @@ Status: **Final, approved 2026-12-29**. Implements the [functional requirements]
 ## 10. Distribution
 
 - 10.1 Until it has worked in the owner's home, the image is built on the server.
-- 10.2 After that, GitHub builds and publishes public images. A licence is chosen at that point.
+- 10.2 After that, GitHub builds and publishes public images. The project is licensed under Apache License 2.0.
 
 ## 11. Build order
 
