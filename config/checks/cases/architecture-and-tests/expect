@@ -1,0 +1,16 @@
+FEATURES_HAVE_NO_CYCLES
+INTERNAL_PACKAGES_STAY_INSIDE_THEIR_FEATURE
+WEB_CODE_DOES_NOT_REACH_THE_DATABASE
+RULES_ARE_PURE_JAVA
+TIME_COMES_FROM_THE_INJECTED_CLOCK
+FIELDS_ARE_NOT_INJECTED
+METHODS_ARE_NOT_INJECTED
+NOTHING_USES_MOCKS
+SampleTest.fails
+StatusTest.runningServerReportsItsVersion.*404
+RepositoryController.*SampleRepository
+NestedLeak.*internal.Nested
+IndirectRule.*SpringHelper
+ClockReference.reference
+ClockReference.source
+ResourceInjected.name
