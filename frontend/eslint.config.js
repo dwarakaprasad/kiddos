@@ -16,7 +16,40 @@ const NO_MOCKS =
 const ALLOWED_VI =
   "/^(useFakeTimers|useRealTimers|isFakeTimers|setSystemTime|getMockedSystemTime|getRealSystemTime|advanceTimers.*|runAllTimers.*|runOnlyPendingTimers.*|clearAllTimers|getTimerCount|waitFor|waitUntil)$/";
 
+const PURE_RULES =
+  "Rules are plain calculations that use only other rules (coding standard 3.2).";
+
 const NETWORK = "/^(fetch|XMLHttpRequest|WebSocket|EventSource)$/";
+
+const MOCKS = [
+  {
+    selector: `MemberExpression[object.name=/^(vi|vitest)$/]:not([computed=false][property.name=${ALLOWED_VI}])`,
+    message: NO_MOCKS,
+  },
+  {
+    // Renaming, copying or unpacking "vi" would hide its mocks from the rule above.
+    selector:
+      ":not(MemberExpression, ImportSpecifier) > Identifier[name=/^(vi|vitest)$/], ImportSpecifier[imported.name=/^(vi|vitest)$/][local.name!=/^(vi|vitest)$/], ImportNamespaceSpecifier[parent.source.value='vitest'], ImportExpression[source.value='vitest']",
+    message: NO_MOCKS,
+  },
+  {
+    selector: `AssignmentExpression[left.property.name=${NETWORK}], AssignmentExpression[left.property.value=${NETWORK}], AssignmentExpression[left.name=${NETWORK}], CallExpression[callee.property.name=/^(defineProperty|defineProperties|assign|set)$/][arguments.0.name=/^(globalThis|window|global|self)$/]`,
+    message: NO_MOCKS,
+  },
+  {
+    // The generated client accepts a replacement for fetch.
+    selector:
+      "Property[key.name='fetch'], Property[key.value='fetch'], CallExpression[callee.property.name='setConfig']",
+    message: NO_MOCKS,
+  },
+];
+
+// Coding standard 6.1, for the ways of skipping a test that the Vitest rules miss.
+const SKIPPED_TESTS = {
+  selector:
+    "MemberExpression[property.name=/^(skip|skipIf|runIf|todo|fails)$/], Property[key.name=/^(skip|skipIf|runIf|todo|fails|only)$/]",
+  message: "Tests must not be skipped (coding standard 6.1).",
+};
 
 export default defineConfig(
   globalIgnores(["target/", ".stryker-tmp/", "src/shared/api/generated/"]),
@@ -49,6 +82,16 @@ export default defineConfig(
       // Coding standard 6.2: a suppressed warning names its rule and says why.
       "@eslint-community/eslint-comments/no-unlimited-disable": "error",
       "@eslint-community/eslint-comments/require-description": "error",
+      // These have no exceptions, so no reason is good enough.
+      "@eslint-community/eslint-comments/no-restricted-disable": [
+        "error",
+        "no-restricted-*",
+        "no-warning-comments",
+        "boundaries/*",
+        "import-x/no-cycle",
+        "vitest/*",
+        "@eslint-community/*",
+      ],
       // Other tools' ignore comments have no such check. Exclusions go in their settings, which the
       // owner approves.
       "no-warning-comments": [
@@ -76,32 +119,14 @@ export default defineConfig(
                 "^(@jest/|jest|sinon|msw|nock|fetch-mock|axios-mock-adapter|testdouble|ts-mockito|proxyquire|@vitest/spy|@mswjs/|vitest-fetch-mock|jest-fetch-mock|undici$)",
               message: NO_MOCKS,
             },
+            {
+              regex: "^(node:)?(http|https|http2|net)$",
+              message: `A server written for a test is a mock. ${NO_MOCKS}`,
+            },
           ],
         },
       ],
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: `MemberExpression[object.name=/^(vi|vitest)$/]:not([computed=false][property.name=${ALLOWED_VI}])`,
-          message: NO_MOCKS,
-        },
-        {
-          // Renaming, copying or unpacking "vi" would hide its mocks from the rule above.
-          selector:
-            "ImportSpecifier[imported.name=/^(vi|vitest)$/][local.name!=/^(vi|vitest)$/], VariableDeclarator[init.name=/^(vi|vitest)$/], ImportNamespaceSpecifier[parent.source.value='vitest']",
-          message: NO_MOCKS,
-        },
-        {
-          selector: `AssignmentExpression[left.property.name=${NETWORK}], AssignmentExpression[left.property.value=${NETWORK}], AssignmentExpression[left.name=${NETWORK}], CallExpression[callee.property.name=/^(defineProperty|assign)$/][arguments.0.name=/^(globalThis|window|global|self)$/]`,
-          message: NO_MOCKS,
-        },
-        {
-          // Coding standard 6.1, for the ways of skipping a test that the Vitest rules miss.
-          selector:
-            "MemberExpression[property.name=/^(skip|skipIf|runIf|todo|fails)$/], CallExpression[callee.name=/^(test|it|describe|suite)$/] > ObjectExpression > Property[key.name=/^(skip|todo|fails|only)$/]",
-          message: "Tests must not be skipped (coding standard 6.1).",
-        },
-      ],
+      "no-restricted-syntax": ["error", ...MOCKS],
     },
   },
   {
@@ -171,27 +196,46 @@ export default defineConfig(
     },
   },
   {
-    // Rules are plain calculations: no React, no browser, no backend (coding standard 3.2).
+    // Rules are plain calculations: no libraries, no browser, no backend, no clock (coding
+    // standard 3.2). They import only other rules, so nothing reaches them indirectly either.
     files: ["src/**/rules/**"],
     ignores: ["**/*.test.*"],
     rules: {
       "no-restricted-globals": [
         "error",
-        "window",
-        "document",
-        "fetch",
-        "localStorage",
+        ...[
+          "window",
+          "document",
+          "globalThis",
+          "self",
+          "navigator",
+          "location",
+          "history",
+          "localStorage",
+          "sessionStorage",
+          "indexedDB",
+          "caches",
+          "fetch",
+          "XMLHttpRequest",
+          "WebSocket",
+          "EventSource",
+          "process",
+          "performance",
+        ].map((name) => ({ name, message: PURE_RULES })),
       ],
-      "import-x/no-restricted-paths": [
+      "no-restricted-imports": [
         "error",
         {
-          zones: [
-            {
-              target: "./src/**/rules/**",
-              from: "./src/shared/api/**",
-              message: "Rules do not use the backend.",
-            },
-          ],
+          patterns: [{ regex: "^(?!\\./|.*/rules/)", message: PURE_RULES }],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        ...MOCKS,
+        {
+          selector:
+            "ImportExpression, MemberExpression[object.name='Date'][property.name='now'], NewExpression[callee.name='Date'][arguments.length=0], CallExpression[callee.name='Date']",
+          message: PURE_RULES,
         },
       ],
     },
@@ -200,6 +244,7 @@ export default defineConfig(
     files: ["src/**/*.test.{ts,tsx}"],
     extends: [vitestPlugin.configs.recommended],
     rules: {
+      "no-restricted-syntax": ["error", ...MOCKS, SKIPPED_TESTS],
       "vitest/no-disabled-tests": "error",
       "vitest/no-focused-tests": "error",
       "vitest/no-conditional-tests": "error",
@@ -207,6 +252,16 @@ export default defineConfig(
       "vitest/no-conditional-in-test": "error",
       "vitest/no-standalone-expect": "error",
       "vitest/warn-todo": "error",
+    },
+  },
+  {
+    // Mutation testing and the type-aware rules cover TypeScript only.
+    files: ["src/**/*.{js,jsx,mjs,cjs,mts,cts}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        { selector: "Program", message: "Source files are .ts or .tsx." },
+      ],
     },
   },
 );

@@ -14,6 +14,7 @@ export default defineConfig({
     setupFiles: "tools/test-setup.ts",
     allowOnly: false,
     coverage: {
+      // The app's code. tools/ only runs the build, so a fault there stops the build itself.
       include: ["src/**"],
       // Generated from the backend's OpenAPI description.
       exclude: ["src/shared/api/generated/**"],

@@ -1,12 +1,8 @@
 import { defineConfig } from "@hey-api/openapi-ts";
-
-const backend = process.env["KIDDOS_BACKEND_URL"];
-if (backend === undefined) {
-  throw new Error("Run this through tools/with-backend.ts");
-}
+import { backendUrl } from "./tools/backend-url.ts";
 
 export default defineConfig({
-  input: `${backend}/v3/api-docs`,
+  input: `${backendUrl}/v3/api-docs`,
   output: "src/shared/api/generated",
   plugins: [
     "@hey-api/typescript",
