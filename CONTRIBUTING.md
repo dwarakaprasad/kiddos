@@ -12,21 +12,37 @@ development, no mocks and 100% coverage.
 
 ## Building
 
-You need Java 25. The Maven wrapper downloads everything else.
+You need Java 25. The Maven wrapper downloads everything else, including Node.js,
+which only the build uses.
 
 | Command | What it does |
 |---|---|
 | `./mvnw test` | Quick build: formatting, static analysis, architecture rules and tests |
 | `./mvnw verify` | Full build: the quick build plus coverage and mutation testing. Must pass before merging |
-| `./mvnw spotless:apply` | Fixes formatting |
+| `./mvnw spotless:apply` | Fixes Java formatting |
+| `./mvnw frontend:npm -pl frontend -Dfrontend.npm.arguments="run format:fix"` | Fixes frontend formatting, after a first build |
+| `java -jar application/target/kiddos-application-0.1.0-SNAPSHOT.jar` | Runs the app at <http://localhost:8080>, after a full build |
 | `config/checks/verify-checks.sh` | Proves each check fails when it should. Run it after changing a check |
 
-Each feature has its own package. Two package names inside a feature have a
+There are three modules, built in this order:
+
+- `backend`: the server, which publishes an OpenAPI description of its API.
+- `frontend`: the React app. Its API types are generated from the running
+  backend on every build, and its tests talk to that backend.
+- `application`: the program that is installed, with the backend serving the
+  built frontend.
+
+In the backend, each feature has its own package. Two package names inside a feature have a
 special meaning, which the build enforces:
 
 - `internal`: only that feature may use it.
 - `rules`: progress, Bounty, permission and visibility rules. Plain Java only,
   and tests must catch every planted bug.
+
+In the frontend, each feature has its own folder in `src/features`. Other code
+may import only its `index.ts`. A `rules` folder means the same as in the
+backend. Code that features share goes in `src/shared`, which cannot use a
+feature.
 
 ## Submitting changes
 

@@ -23,6 +23,8 @@
 
   <modules>
     <module>backend</module>
+    <module>frontend</module>
+    <module>application</module>
   </modules>
 
   <properties>
@@ -34,6 +36,7 @@
     <nullaway.version>0.14.4</nullaway.version>
     <pmd.version>7.30.0</pmd.version>
     <spotbugs.version>4.10.5</spotbugs.version>
+    <springdoc.version>3.3.1</springdoc.version>
   </properties>
 
   <dependencyManagement>
@@ -42,6 +45,11 @@
         <groupId>com.tngtech.archunit</groupId>
         <artifactId>archunit-junit6</artifactId>
         <version>${archunit.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springdoc</groupId>
+        <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+        <version>${springdoc.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -77,6 +85,10 @@
                 <requirePluginVersions/>
                 <banDynamicVersions>
                   <allowSnapshots>false</allowSnapshots>
+                  <!-- The project's own modules are always built together. -->
+                  <ignores>
+                    <ignore>io.github.dwarakaprasad.kiddos</ignore>
+                  </ignores>
                 </banDynamicVersions>
                 <bannedDependencies>
                   <message>Mocking libraries are banned (coding standard 4.2). Test the real system.</message>

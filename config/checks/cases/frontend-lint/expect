@@ -1,0 +1,22 @@
+no-explicit-any
+no-unsafe-return
+no-floating-promises
+react-hooks/rules-of-hooks
+no-missing-key
+type "feature" and captured values: name="second" to .* name="first"
+type "shared" .* to elements of type "feature"
+import-x/no-cycle
+no-restricted-globals
+import-x/no-restricted-paths
+require-description
+ban-ts-comment
+no-warning-comments
+no-restricted-imports
+no-restricted-syntax
+no-disabled-tests
+no-focused-tests
+4:1 .*Mocks are banned
+5:7 .*Mocks are banned
+6:1 .*Mocks are banned
+9:17 .*Mocks are banned
+7:29 .*must not be skipped
