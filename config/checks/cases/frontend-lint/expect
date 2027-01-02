@@ -1,0 +1,37 @@
+no-explicit-any
+no-unsafe-return
+no-floating-promises
+react-hooks/rules-of-hooks
+no-missing-key
+type "feature" and captured values: name="second" to .* name="first"
+type "shared" .* to elements of type "feature"
+import-x/no-cycle
+no-restricted-globals
+require-description
+ban-ts-comment
+no-warning-comments
+no-restricted-imports
+no-restricted-syntax
+no-disabled-tests
+no-focused-tests
+4:1 .*Mocks are banned
+5:19 .*Mocks are banned
+6:1 .*Mocks are banned
+9:17 .*Mocks are banned
+7:29 .*must not be skipped
+'react' import is restricted.*Rules are plain
+'../../../shared/api/generated/index.ts' import is restricted.*Rules are plain
+'../internal/secret.ts' import is restricted.*Rules are plain
+6:25 .*Rules are plain
+6:47 .*Rules are plain
+7:23 .*Rules are plain
+7:35 .*Rules are plain
+'node:http' import is restricted
+6:8 .*Mocks are banned
+9:3 .*Mocks are banned
+11:25 .*Mocks are banned
+12:16 .*Mocks are banned
+3:19 .*must not be skipped
+9:32 .*must not be skipped
+Disabling 'no-restricted-syntax' is not allowed
+Source files are .ts or .tsx

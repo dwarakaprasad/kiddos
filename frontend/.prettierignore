@@ -1,0 +1,4 @@
+target/
+.stryker-tmp/
+package-lock.json
+src/shared/api/generated/

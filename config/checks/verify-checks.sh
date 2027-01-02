@@ -20,11 +20,14 @@ run_case() {
     return 1
   fi
   mkdir -p "$copy"
-  (cd "$root" && tar -cf - --exclude=target --exclude=.git --exclude=config/checks .) | tar -xf - -C "$copy"
+  (cd "$root" && tar -cf - --exclude=target --exclude=node_modules --exclude=.stryker-tmp --exclude=.git --exclude=config/checks .) | tar -xf - -C "$copy"
   if [[ -d $from/files ]]; then cp -R "$from/files/." "$copy/"; fi
   if [[ -f $from/change.sh ]]; then (cd "$copy" && bash -eu "$from/change.sh"); fi
 
-  if (cd "$copy" && ./mvnw -B -ntp "$(<"$from/phase")") >"$log" 2>&1; then
+  # The phase, and any Maven options that keep the case short.
+  local phase
+  read -ra phase <"$from/phase"
+  if (cd "$copy" && ./mvnw -B -ntp "${phase[@]}") >"$log" 2>&1; then
     echo "NOT CAUGHT    $name: the build passed"
     return 1
   fi
@@ -47,5 +50,10 @@ export root cases work
 export MAVEN_OPTS="${MAVEN_OPTS:-} -XX:TieredStopAtLevel=1 -XX:+UseSerialGC"
 
 if [[ $# -eq 0 ]]; then set -- $(ls "$cases"); fi
+# Downloads Node.js and the packages once. Otherwise cases running together would all fetch them.
+export npm_config_prefer_offline=true
+if [[ $* == *frontend* || $* == *application* ]]; then
+  (cd "$root" && ./mvnw -B -ntp -q compile -pl frontend -am)
+fi
 printf '%s\n' "$@" | xargs -P "${JOBS:-3}" -I{} bash -c 'run_case "$1"' _ {}
 echo "All $# cases fail when they should."
